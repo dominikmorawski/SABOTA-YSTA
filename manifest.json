@@ -1,0 +1,10 @@
+{
+  "name": "Misja: Sabotaż",
+  "short_name": "Sabotaż",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10131f",
+  "theme_color": "#10131f",
+  "description": "Tajna gra imprezowa dla trzech osób na jednym telefonie.",
+  "icons": []
+}

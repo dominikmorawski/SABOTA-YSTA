@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10131f">
+<title>MISJA: SABOTAŻ</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#10131f;--panel:#1a2031;--panel2:#222b40;--text:#f4f6ff;--muted:#aab3c8;--cyan:#62e6d5;--pink:#ff668f;--gold:#ffd166;--line:#34405b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#263552 0,#10131f 48%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{border:0;border-radius:16px;padding:15px 18px;font-weight:850;cursor:pointer;color:#10131f;background:var(--cyan);box-shadow:0 5px 0 #269d91;transition:transform .08s}button:active{transform:translateY(3px);box-shadow:0 2px 0 #269d91}button.secondary{background:var(--panel2);color:var(--text);box-shadow:0 5px 0 #111827;border:1px solid var(--line)}button.danger{background:var(--pink);box-shadow:0 5px 0 #a83257}button.gold{background:var(--gold);box-shadow:0 5px 0 #b88a25}
+.wrap{max-width:680px;margin:auto;padding:20px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-weight:1000;letter-spacing:2px;font-size:13px;color:var(--cyan)}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 10px}
+h1{font-size:clamp(35px,10vw,58px);line-height:.95;letter-spacing:-2px;margin:12px 0}h2{font-size:26px;margin:0 0 8px}p{color:var(--muted);line-height:1.5}.hero{padding:24px 20px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#202b42,#171d2d);overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #62e6d533;border-radius:50%;right:-65px;top:-65px;box-shadow:0 0 0 25px #62e6d50c,0 0 0 50px #62e6d508}.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:2px}.bigicon{font-size:56px;margin:8px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px}.row{display:flex;gap:10px}.row>*{flex:1}.players{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.player{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}.player b{display:block;font-size:12px;overflow-wrap:anywhere}.score{font-size:24px;font-weight:1000;color:var(--gold);margin-top:5px}.small{font-size:12px;color:var(--muted)}input,select{width:100%;padding:13px;border-radius:13px;background:#111827;border:1px solid var(--line);color:var(--text);margin-top:6px}.field{margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:800}.stack{display:grid;gap:11px}.full{width:100%;margin-top:12px}.hidden{display:none!important}.reveal{min-height:260px;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,#171e30,#171e30 12px,#1c2539 12px,#1c2539 24px);border:1px dashed #53627f;border-radius:22px;padding:24px}.secret{font-size:clamp(28px,8vw,42px);font-weight:1000;letter-spacing:-1px;color:var(--gold);margin:14px 0}.role{font-size:13px;letter-spacing:2px;color:var(--cyan);font-weight:900}.timer{font-size:54px;font-weight:1000;font-variant-numeric:tabular-nums}.tag{display:inline-block;background:#29364e;color:var(--cyan);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:900}.vote{display:flex;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.vote button{padding:9px 13px}.result{font-size:20px;font-weight:900;line-height:1.35}.footer{text-align:center;color:#76819a;font-size:11px;margin-top:24px}
+@media(min-width:560px){.wrap{padding-top:30px}.hero{padding:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">◈ M I S J A : S A B O T A Ż</div><div class="pill">3 GRACZY · 1 TELEFON</div></div>
+ <main id="app"></main>
+ <div class="footer">GRAJ FAIR. NIE PODGLĄDAJ. NIE UFAJ NIKOMU. 😈</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const packs={
+ "Zwierzęta":["Żyrafa","Rekin","Pingwin","Ośmiornica","Kangur","Nietoperz","Krokodyl","Panda","Sowa","Delfin","Wielbłąd","Lis"],
+ "Jedzenie":["Pizza","Sushi","Naleśniki","Hamburger","Arbuz","Lody","Taco","Popcorn","Spaghetti","Pączek","Tost","Pierogi"],
+ "Miejsca":["Szkoła","Kosmos","Plaża","Zamek","Lotnisko","Dżungla","Stadion","Muzeum","Wulkan","Aquapark","Biblioteka","Statek kosmiczny"],
+ "Przedmioty":["Gitara","Rower","Telefon","Mikrofon","Dron","Robot","Konsola","Lornetka","Rakieta tenisowa","Latarka","Zegarek","Skateboard"],
+ "Miksy":["Wampir","Rollercoaster","Detektyw","Smok","Superbohater","Złodziej","Ninja","Astronauta","Czarodziej","Yeti","Pirat","Podwodna baza"]
+};
+let names=["Dominik","Aleks","Brat"],scores=[0,0,0],round=1,category="Miksy",secretWord="",impostor=0,turn=0,revealed=[false,false,false],votes=[null,null,null],phase="home",timerInt=null,seconds=45;
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function header(title,sub){return `<section class="hero"><div class="eyebrow">${sub}</div><h1>${title}</h1></section>`}
+function board(){return `<div class="players">${names.map((n,i)=>`<div class="player"><b>${safe(n)}</b><div class="score">${scores[i]}</div><div class="small">PUNKTY</div></div>`).join("")}</div>`}
+function home(){phase="home";app.innerHTML=header("KTO TU<br>NAMIESZA?","GRA W SABOTAŻYSTĘ · TRYB TAJNY")+
+`<div class="bigicon">🕵️‍♂️ 🧨 🕵️</div><p>Dwie osoby znają tajne hasło. Jedna jest SABOTAŻYSTĄ i próbuje udawać, że wie, o co chodzi. Rozmawiajcie, zadawajcie pytania i odkryjcie, kto ściemnia.</p>
+<div class="card"><h2>👥 Ekipa</h2>${names.map((n,i)=>`<div class="field"><label>GRACZ ${i+1}</label><input id="name${i}" maxlength="14" value="${safe(n)}"></div>`).join("")}
+<div class="field"><label>KATEGORIA HASEŁ</label><select id="category">${Object.keys(packs).map(x=>`<option ${x===category?"selected":""}>${x}</option>`).join("")}</select></div></div>
+${board()}<button class="full" id="start">🎲 ROZPOCZNIJ MISJĘ</button><button class="full secondary" id="rules">JAK GRAĆ?</button>`;
+$("#start").onclick=()=>{names=[0,1,2].map(i=>$("#name"+i).value.trim()||`Gracz ${i+1}`);category=$("#category").value;newRound();};
+$("#rules").onclick=rules;}
+function rules(){app.innerHTML=header("ZASADY GRY","PRZECZYTAJCIE RAZEM")+
+`<div class="card"><h2>🎯 Cel</h2><p>Dwie osoby dostają to samo tajne hasło. Trzecia osoba to Sabotażysta — nie zna hasła.</p><h2>1. 🔐 Tajne rozdanie</h2><p>Każdy po kolei bierze telefon, odsłania swoją rolę i klika „Ukryj i podaj dalej”. Nie podglądajcie cudzych kart!</p><h2>2. 🗣️ Przesłuchanie</h2><p>Macie 45 sekund. Każdy po kolei mówi jedno zdanie lub zadaje pytanie o hasło. Nie mówcie go wprost!</p><h2>3. 🗳️ Głosowanie</h2><p>Każdy tajnie wskazuje, kto jego zdaniem jest Sabotażystą. Potem odkrywacie głosy.</p><h2>4. 💥 Punktacja</h2><p>Jeśli większość wskaże Sabotażystę, dwójka agentów dostaje po punkcie. Jeśli nie — Sabotażysta zdobywa 2 punkty. Sabotażysta może też wygrać, jeśli po głosowaniu odgadnie hasło!</p></div><button class="full" id="back">WRACAMY DO GRY</button>`;
+$("#back").onclick=home;}
+function newRound(){secretWord=packs[category][Math.floor(Math.random()*packs[category].length)];impostor=Math.floor(Math.random()*3);turn=0;revealed=[false,false,false];votes=[null,null,null];phase="deal";deal();}
+function deal(){phase="deal";let n=names[turn];app.innerHTML=header("TAJNA KARTA","ROZDANIE · RUNDA "+round)+
+`<div class="card" style="text-align:center"><div class="tag">TELEFON DLA</div><h2 style="margin-top:12px">${safe(n)}</h2><p>Upewnijcie się, że tylko ${safe(n)} patrzy na ekran. Naciśnij, aby zobaczyć swoją rolę.</p><div class="reveal"><div><div class="bigicon">🔒</div><div class="role">TWOJA KARTA CZEKA</div><div class="small">Nie pokazuj jej pozostałym!</div></div></div><button class="full gold" id="show">👁️ ODSŁOŃ MOJĄ KARTĘ</button></div>`;
+$("#show").onclick=()=>showCard();}
+function showCard(){app.innerHTML=header("TYLKO DLA CIEBIE","TAJNA KARTA · "+names[turn])+
+`<div class="reveal"><div><div class="role">${turn===impostor?"🚨 TWOJA ROLA":"🕵️ AGENT"}</div><div class="secret">${turn===impostor?"SABOTAŻYSTA":safe(secretWord)}</div><p>${turn===impostor?"Nie znasz hasła. Blefuj tak, żeby nie dać się złapać!":"Zapamiętaj hasło. Nie wypowiadaj go wprost."}</p></div></div>
+<button class="full" id="hide">🙈 UKRYJ I PODAJ DALEJ</button>`;
+$("#hide").onclick=()=>{turn++;if(turn<3)deal();else briefing();};}
+function briefing(){phase="brief";app.innerHTML=header("CZAS NA BLEF","WSZYSCY ZNAJĄ SWOJĄ ROLĘ")+
+`<div class="card"><div class="bigicon">🗣️</div><h2>Przesłuchanie</h2><p>Każdy mówi po kolei jedno zdanie o tajnym haśle. Możecie zadawać pytania. Nie wypowiadajcie hasła wprost — Sabotażysta słucha i próbuje się domyślić.</p><div class="timer" id="timer">00:45</div><button class="full" id="go">▶ STARTUJEMY</button><button class="full secondary" id="skip">POMIŃ ODLICZANIE</button></div>`;
+$("#go").onclick=()=>startTimer();$("#skip").onclick=voting;}
+function startTimer(){seconds=45;$("#go").disabled=true;$("#go").textContent="CZAS PŁYNIE…";clearInterval(timerInt);timerInt=setInterval(()=>{seconds--;$("#timer").textContent=`00:${String(seconds).padStart(2,"0")}`;if(seconds<=0){clearInterval(timerInt);voting();}},1000);}
+function voting(){clearInterval(timerInt);phase="vote";turn=0;votes=[null,null,null];voteScreen();}
+function voteScreen(){app.innerHTML=header("KTO JEST SABOTAŻYSTĄ?","GŁOSOWANIE TAJNE")+
+`<div class="card"><div class="tag">GŁOSUJE: ${safe(names[turn])}</div><p>Wybierz osobę, którą podejrzewasz. Nie pokazuj wyboru kolejnym graczom.</p>${names.map((n,i)=>`<button class="full secondary" data-v="${i}" ${i===turn?"disabled":""}>${safe(n)} ${i===turn?"(TO TY)":""}</button>`).join("")}</div>`;
+app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{votes[turn]=Number(b.dataset.v);turn++;if(turn<3)voteScreen();else revealVotes();});}
+function revealVotes(){phase="accuse";let counts=[0,0,0];votes.forEach(v=>counts[v]++);let max=Math.max(...counts),leaders=counts.map((c,i)=>c===max?i:-1).filter(i=>i>=0);let caught=leaders.length===1&&leaders[0]===impostor;
+if(caught)scores=scores.map((s,i)=>s+(i===impostor?0:1));else scores[impostor]+=2;
+app.innerHTML=header("WERDYKT","KONIEC MISJI · RUNDA "+round)+
+`<div class="card"><div class="bigicon">${caught?"🎯":"💣"}</div><div class="result">${caught?"SABOTAŻYSTA ZDEMASKOWANY!":"SABOTAŻYSTA UCIEKŁ!"}</div><p>Sabotażystą był: <b style="color:var(--pink)">${safe(names[impostor])}</b></p><p>Tajne hasło: <b style="color:var(--gold)">${safe(secretWord)}</b></p><p>Głosy: ${votes.map((v,i)=>`${safe(names[i])} → ${safe(names[v])}`).join(" · ")}</p><p>${caught?"Agenci zdobywają po 1 punkcie.":"Sabotażysta zdobywa 2 punkty."}</p></div>${board()}<button class="full" id="next">⚡ NASTĘPNA MISJA</button><button class="full secondary" id="home">MENU GŁÓWNE</button>`;
+$("#next").onclick=()=>{round++;newRound();};$("#home").onclick=home;}
+home();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
